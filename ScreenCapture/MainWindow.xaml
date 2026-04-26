@@ -1,0 +1,275 @@
+<!-- MainWindow.xaml
+     WinUI 3 main window: floating toolbar + history gallery.
+     Uses Segoe Fluent Icons, WinUI 3 controls, and Acrylic backdrop. -->
+<Window
+    x:Class="ScreenCapture.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="ScreenCapture">
+
+    <Grid>
+        <!-- Acrylic background for the entire window -->
+        <Grid.Background>
+            <AcrylicBrush TintColor="#1A1A2E" TintOpacity="0.85"/>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <!-- Custom title bar -->
+            <RowDefinition Height="48"/>
+            <!-- Toolbar -->
+            <RowDefinition Height="Auto"/>
+            <!-- Separator -->
+            <RowDefinition Height="1"/>
+            <!-- History gallery -->
+            <RowDefinition Height="*"/>
+            <!-- Status bar -->
+            <RowDefinition Height="28"/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════════════════════════
+             Row 0: Custom Title Bar
+        ═══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="0" x:Name="AppTitleBar"
+              Background="Transparent">
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Margin="16,0,0,0">
+                <FontIcon Glyph="&#xE7EF;"
+                          FontFamily="Segoe Fluent Icons"
+                          FontSize="20"
+                          Foreground="#0078D4"
+                          Margin="0,0,8,0"/>
+                <TextBlock Text="ScreenCapture"
+                           Style="{StaticResource SubtitleTextBlockStyle}"
+                           VerticalAlignment="Center"
+                           Foreground="White"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════════════
+             Row 1: Toolbar
+        ═══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="1" Padding="12,8,12,8">
+            <Grid.Background>
+                <SolidColorBrush Color="#22FFFFFF"/>
+            </Grid.Background>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+
+                <!-- CAPTURE BUTTON -->
+                <Button x:Name="CaptureButton"
+                        Click="CaptureButton_Click"
+                        Style="{StaticResource AccentButtonStyle}"
+                        ToolTipService.ToolTip="New capture (Ctrl+Shift+S)"
+                        Width="120" Height="36">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE722;"
+                                  FontFamily="Segoe Fluent Icons"
+                                  FontSize="16"/>
+                        <TextBlock Text="Capture" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Rectangle Width="1" Fill="#44FFFFFF" VerticalAlignment="Stretch" Margin="4,0"/>
+
+                <!-- CURSOR TOGGLE -->
+                <ToggleButton x:Name="CursorToggle"
+                              IsChecked="{x:Bind ViewModel.IncludeCursor, Mode=TwoWay}"
+                              ToolTipService.ToolTip="Include cursor"
+                              Width="36" Height="36">
+                    <FontIcon Glyph="&#xE7C4;"
+                              FontFamily="Segoe Fluent Icons"
+                              FontSize="16"/>
+                </ToggleButton>
+
+                <!-- MULTI-MONITOR TOGGLE -->
+                <ToggleButton x:Name="MultiMonitorToggle"
+                              IsChecked="{x:Bind ViewModel.MultiMonitor, Mode=TwoWay}"
+                              ToolTipService.ToolTip="Span all monitors"
+                              Width="36" Height="36">
+                    <FontIcon Glyph="&#xE7F4;"
+                              FontFamily="Segoe Fluent Icons"
+                              FontSize="16"/>
+                </ToggleButton>
+
+                <!-- DELAY COMBO -->
+                <ComboBox x:Name="DelayCombo"
+                          Width="90" Height="36"
+                          SelectedIndex="{x:Bind ViewModel.DelayIndex, Mode=TwoWay}"
+                          ToolTipService.ToolTip="Capture delay">
+                    <ComboBoxItem Content="No delay"/>
+                    <ComboBoxItem Content="3 s"/>
+                    <ComboBoxItem Content="5 s"/>
+                    <ComboBoxItem Content="10 s"/>
+                </ComboBox>
+
+                <Rectangle Width="1" Fill="#44FFFFFF" VerticalAlignment="Stretch" Margin="4,0"/>
+
+                <!-- FORMAT COMBO -->
+                <ComboBox x:Name="FormatCombo"
+                          Width="80" Height="36"
+                          SelectedIndex="{x:Bind ViewModel.FormatIndex, Mode=TwoWay}"
+                          ToolTipService.ToolTip="Output format">
+                    <ComboBoxItem Content="PNG"/>
+                    <ComboBoxItem Content="JPG"/>
+                    <ComboBoxItem Content="BMP"/>
+                </ComboBox>
+
+                <!-- AUTO-SAVE TOGGLE -->
+                <ToggleButton x:Name="AutoSaveToggle"
+                              IsChecked="{x:Bind ViewModel.AutoSave, Mode=TwoWay}"
+                              ToolTipService.ToolTip="Auto-save (skip dialog)"
+                              Width="36" Height="36">
+                    <FontIcon Glyph="&#xE74E;"
+                              FontFamily="Segoe Fluent Icons"
+                              FontSize="16"/>
+                </ToggleButton>
+
+                <!-- CLIPBOARD TOGGLE -->
+                <ToggleButton x:Name="ClipboardToggle"
+                              IsChecked="{x:Bind ViewModel.CopyToClipboard, Mode=TwoWay}"
+                              ToolTipService.ToolTip="Copy to clipboard after capture"
+                              Width="36" Height="36">
+                    <FontIcon Glyph="&#xE8C8;"
+                              FontFamily="Segoe Fluent Icons"
+                              FontSize="16"/>
+                </ToggleButton>
+
+                <Rectangle Width="1" Fill="#44FFFFFF" VerticalAlignment="Stretch" Margin="4,0"/>
+
+                <!-- FOLDER BUTTON -->
+                <Button x:Name="FolderButton"
+                        Click="FolderButton_Click"
+                        ToolTipService.ToolTip="Choose save folder"
+                        Width="36" Height="36">
+                    <FontIcon Glyph="&#xE8B7;"
+                              FontFamily="Segoe Fluent Icons"
+                              FontSize="16"/>
+                </Button>
+
+                <!-- SETTINGS BUTTON -->
+                <Button x:Name="SettingsButton"
+                        Click="SettingsButton_Click"
+                        ToolTipService.ToolTip="Settings"
+                        Width="36" Height="36">
+                    <FontIcon Glyph="&#xE713;"
+                              FontFamily="Segoe Fluent Icons"
+                              FontSize="16"/>
+                </Button>
+
+            </StackPanel>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════════════
+             Row 2: Separator
+        ═══════════════════════════════════════════════════════════ -->
+        <Rectangle Grid.Row="2" Fill="#33FFFFFF"/>
+
+        <!-- ═══════════════════════════════════════════════════════
+             Row 3: History Gallery
+        ═══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="3">
+            <!-- Empty state -->
+            <StackPanel x:Name="EmptyStatePanel"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12"
+                        Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay,
+                                     Converter={StaticResource BoolToVisibilityConverter}}">
+                <FontIcon Glyph="&#xEB9F;"
+                          FontFamily="Segoe Fluent Icons"
+                          FontSize="64"
+                          Opacity="0.3"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="No captures yet"
+                           Style="{StaticResource BodyTextBlockStyle}"
+                           Opacity="0.5"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Press Ctrl+Shift+S or click Capture"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Opacity="0.4"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Capture grid -->
+            <GridView x:Name="HistoryGridView"
+                      ItemsSource="{x:Bind ViewModel.CaptureItems, Mode=OneWay}"
+                      SelectionMode="Single"
+                      Padding="12"
+                      Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay,
+                                   Converter={StaticResource BoolToInverseVisibilityConverter}}"
+                      ItemClick="HistoryGridView_ItemClick"
+                      IsItemClickEnabled="True">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:CaptureItemViewModel"
+                                  xmlns:local="using:ScreenCapture">
+                        <Grid Width="180" Height="140" Margin="4"
+                              CornerRadius="8">
+                            <Grid.Background>
+                                <SolidColorBrush Color="#22FFFFFF"/>
+                            </Grid.Background>
+
+                            <!-- Thumbnail -->
+                            <Image Source="{x:Bind Thumbnail, Mode=OneWay}"
+                                   Stretch="UniformToFill"
+                                   VerticalAlignment="Top"
+                                   Height="110"
+                                   Opacity="0.9"/>
+
+                            <!-- File name + date -->
+                            <StackPanel VerticalAlignment="Bottom"
+                                        Padding="6,4"
+                                        Background="#AA000000">
+                                <TextBlock Text="{x:Bind FileName}"
+                                           FontSize="11"
+                                           Foreground="White"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{x:Bind DateString}"
+                                           FontSize="10"
+                                           Opacity="0.7"
+                                           Foreground="White"/>
+                            </StackPanel>
+
+                            <!-- Context flyout -->
+                            <Grid.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Text="Open"
+                                                    Icon="OpenFile"
+                                                    Click="CaptureOpen_Click"
+                                                    Tag="{x:Bind FilePath}"/>
+                                    <MenuFlyoutItem Text="Copy to Clipboard"
+                                                    Icon="Copy"
+                                                    Click="CaptureCopy_Click"
+                                                    Tag="{x:Bind FilePath}"/>
+                                    <MenuFlyoutSeparator/>
+                                    <MenuFlyoutItem Text="Delete"
+                                                    Icon="Delete"
+                                                    Click="CaptureDelete_Click"
+                                                    Tag="{x:Bind FilePath}"
+                                                    Foreground="Red"/>
+                                </MenuFlyout>
+                            </Grid.ContextFlyout>
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════════════
+             Row 4: Status Bar
+        ═══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="4" Padding="12,0"
+              Background="#11FFFFFF">
+            <TextBlock x:Name="StatusText"
+                       Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Opacity="0.7"
+                       Foreground="White"/>
+        </Grid>
+
+    </Grid>
+</Window>
