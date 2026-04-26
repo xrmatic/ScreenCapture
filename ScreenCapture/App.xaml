@@ -1,0 +1,19 @@
+<!-- App.xaml – WinUI 3 Application resources -->
+<Application
+    x:Class="ScreenCapture.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- WinUI 3 default theme resources -->
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Application accent colour -->
+            <SolidColorBrush x:Key="AppAccentBrush" Color="#0078D4"/>
+            <SolidColorBrush x:Key="AppDimBrush"    Color="#80000000"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

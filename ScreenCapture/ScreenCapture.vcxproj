@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ScreenCapture.vcxproj
+  C++20 WinUI 3 (Windows App SDK) project.
+  Target: Windows 11 (10.0.22000+), x64.
+  Build: Release / Debug, x64.
+-->
+<Project DefaultTargets="Build"
+         xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Project configurations
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Global properties
+  ══════════════════════════════════════════════════════════════════ -->
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <RootNamespace>ScreenCapture</RootNamespace>
+    <DefaultLanguage>en-US</DefaultLanguage>
+
+    <!-- Windows App SDK (WinUI 3) -->
+    <AppxPackage>true</AppxPackage>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+
+    <!-- C++/WinRT code generation -->
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <CppWinRTGenerateWindowsMetadata>true</CppWinRTGenerateWindowsMetadata>
+    <CppWinRTPackage>Microsoft.Windows.CppWinRT</CppWinRTPackage>
+
+    <WindowsTargetPlatformVersion>10.0.22621.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion>
+  </PropertyGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Import default C++ props
+  ══════════════════════════════════════════════════════════════════ -->
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Configuration properties
+  ══════════════════════════════════════════════════════════════════ -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'"
+                 Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'"
+                 Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Extension settings / targets
+  ══════════════════════════════════════════════════════════════════ -->
+  <ImportGroup Label="ExtensionSettings"/>
+  <ImportGroup Label="Shared"/>
+
+  <ImportGroup Label="PropertySheets"
+               Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform"/>
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets"
+               Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform"/>
+  </ImportGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Compiler / linker settings
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>
+        WIN32;_DEBUG;UNICODE;_UNICODE;%(PreprocessorDefinitions)
+      </PreprocessorDefinitions>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>
+        $(ProjectDir);
+        $(SolutionDir)packages\Microsoft.Windows.CppWinRT\include;
+        $(SolutionDir)packages\Microsoft.WindowsAppSDK\include;
+        %(AdditionalIncludeDirectories)
+      </AdditionalIncludeDirectories>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>
+        d2d1.lib;d3d11.lib;dxgi.lib;dwrite.lib;
+        windowscodecs.lib;pathcch.lib;shcore.lib;
+        %(AdditionalDependencies)
+      </AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>
+        WIN32;NDEBUG;UNICODE;_UNICODE;%(PreprocessorDefinitions)
+      </PreprocessorDefinitions>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>
+        $(ProjectDir);
+        $(SolutionDir)packages\Microsoft.Windows.CppWinRT\include;
+        $(SolutionDir)packages\Microsoft.WindowsAppSDK\include;
+        %(AdditionalIncludeDirectories)
+      </AdditionalIncludeDirectories>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>
+        d2d1.lib;d3d11.lib;dxgi.lib;dwrite.lib;
+        windowscodecs.lib;pathcch.lib;shcore.lib;
+        %(AdditionalDependencies)
+      </AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Source files
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <!-- Precompiled header -->
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+
+    <!-- App entry -->
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+
+    <!-- Main window -->
+    <ClCompile Include="MainWindow.xaml.cpp">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClCompile>
+
+    <!-- Capture engine -->
+    <ClCompile Include="CaptureManager.cpp"/>
+
+    <!-- Overlay -->
+    <ClCompile Include="OverlayWindow.cpp"/>
+
+    <!-- File watcher -->
+    <ClCompile Include="FileWatcher.cpp"/>
+
+    <!-- Clipboard helper -->
+    <ClCompile Include="ClipboardHelper.cpp"/>
+
+    <!-- Settings -->
+    <ClCompile Include="SettingsManager.cpp"/>
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Header files
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <ClInclude Include="pch.h"/>
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MainWindow.xaml.h">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="CaptureManager.h"/>
+    <ClInclude Include="OverlayWindow.h"/>
+    <ClInclude Include="FileWatcher.h"/>
+    <ClInclude Include="ClipboardHelper.h"/>
+    <ClInclude Include="SettingsManager.h"/>
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       XAML files
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <Page Include="App.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       App manifest
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Assets
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <Content Include="Assets\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NuGet packages.config reference
+  ══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <None Include="packages.config"/>
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+  <ImportGroup Label="ExtensionTargets"/>
+
+</Project>
